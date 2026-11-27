@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Реестр задач</title>
+  <meta name="description" content="Реестр задач юридического / страхового подразделения: канбан, контроль сроков, уведомления и автопостановка задач из документов.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f5fd0'/><rect x='6' y='7' width='5' height='18' rx='1.5' fill='white'/><rect x='13.5' y='7' width='5' height='12' rx='1.5' fill='white'/><rect x='21' y='7' width='5' height='7' rx='1.5' fill='white'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📋 Реестр задач</div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="board">Канбан</button>
+      <button class="tab" data-view="deadlines">Контроль сроков <span class="badge" id="tabAttn">0</span></button>
+      <button class="tab" data-view="registry">Реестр</button>
+      <button class="tab" data-view="summary">Сводка</button>
+      <button class="tab" data-view="inbox">Документы <span class="badge" id="tabInbox">0</span></button>
+    </nav>
+    <div class="spacer"></div>
+    <div class="actions">
+      <button class="btn primary" id="btnNew">＋ Задача</button>
+      <button class="btn icon" id="btnBell" title="Уведомления">🔔<span class="badge red bell-count hidden" id="bellCount">0</span></button>
+      <button class="btn icon" id="btnSettings" title="Настройки и данные">⚙️</button>
+    </div>
+  </header>
+
+  <div class="panel notif-pop hidden" id="notifPop"></div>
+
+  <div class="layout">
+    <aside class="panel filters collapsed" id="filters"></aside>
+    <main>
+      <div class="stats" id="stats"></div>
+      <section id="view"></section>
+    </main>
+  </div>
+
+  <div class="footer">Данные хранятся в этом браузере (localStorage / IndexedDB). Делайте резервную копию в настройках ⚙️.</div>
+
+  <div class="toasts" id="toasts"></div>
+  <div id="modalRoot"></div>
+  <input type="file" id="fileInput" multiple class="hidden"
+         accept=".pdf,.docx,.txt,.eml,.html,.htm,.png,.jpg,.jpeg,.webp,.gif,.bmp,.tif,.tiff">
+  <input type="file" id="importInput" accept=".json,application/json" class="hidden">
+
+  <script src="app.js"></script>
+</body>
+</html>
